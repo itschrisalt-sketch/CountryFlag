@@ -20,8 +20,14 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build
-        run: mvn -B package
+      - name: Build (retries if Maven Central rate-limits)
+        run: |
+          for i in 1 2 3 4; do
+            mvn -B package -Dmaven.wagon.http.retryHandler.count=5 && exit 0
+            echo "Build attempt $i failed, waiting before retry..."
+            sleep $((i * 30))
+          done
+          exit 1
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
