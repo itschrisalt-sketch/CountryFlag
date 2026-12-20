@@ -1,0 +1,78 @@
+# CountryFlag configuration
+#
+# Placeholders (use them in TAB):
+#   %countryflag_glyph%  -> the Nexo flag glyph of the player's country
+#   %countryflag_code%   -> ISO code, e.g. PH
+#   %countryflag_name%   -> country name, e.g. Philippines
+
+# IP -> country lookup. %ip% is replaced. The default is ip-api.com (free, HTTP only,
+# 45 requests/minute - the plugin throttles itself and caches results).
+# Any endpoint returning JSON with "status":"success" and "countryCode":"XX" works.
+api-url: "http://ip-api.com/json/%ip%?fields=status,countryCode"
+
+# Re-check a player's country if the saved result is older than this many days.
+refresh-days: 30
+
+# Used when the player's IP is local (127.0.0.1 / LAN) - handy for testing on your own PC.
+# Leave "" to show the unknown flag instead. Do NOT set this on a network where your proxy
+# does not forward real IPs, or everyone will get this flag.
+local-fallback: ""
+
+# Show the "?" flag while the country is still being looked up / is not in the list below.
+unknown-when-missing: true
+
+# How the glyph is requested from PlaceholderAPI. {code} = lowercase country code
+# (or "unknown"). Change this if your glyph ids are named differently.
+glyph-placeholder: "%nexo_flag_{code}%"
+
+# Country codes you have a glyph for (flag_<code> in Nexo). Add more when you add flags.
+supported:
+  - nl
+  - "no"
+  - pa
+  - pe
+  - ph
+  - pl
+  - pt
+  - ru
+  - sa
+  - sg
+  - za
+  - kr
+  - es
+  - se
+  - ch
+  - tw
+  - tr
+  - gb
+  - uy
+  - us
+  - ve
+  - vn
+  - ar
+  - au
+  - at
+  - be
+  - br
+  - ca
+  - cl
+  - cn
+  - co
+  - hr
+  - cz
+  - dk
+  - ec
+  - fi
+  - fr
+  - in
+  - id
+  - ie
+  - de
+  - gr
+  - is
+  - il
+  - it
+  - jp
+  - mx
+  - ge
+  - eu

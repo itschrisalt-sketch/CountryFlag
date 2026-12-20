@@ -1,0 +1,18 @@
+name: CountryFlag
+version: '${project.version}'
+main: xyz.kweknation.countryflag.CountryFlagPlugin
+api-version: '1.21'
+description: Detects each player's country and exposes its Nexo flag glyph as a PlaceholderAPI placeholder (for TAB).
+author: KwekNation
+depend: [PlaceholderAPI]
+softdepend: [Nexo, TAB]
+commands:
+  countryflag:
+    description: CountryFlag admin command
+    usage: /countryflag <reload|set|reset|info>
+    aliases: [cflag]
+    permission: countryflag.admin
+permissions:
+  countryflag.admin:
+    description: Use /countryflag
+    default: op
